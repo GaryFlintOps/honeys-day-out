@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Honey's Island: getting the latest version</title>
+<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#12343b;color:#fff;font:600 20px/1.5 system-ui;text-align:center;padding:24px;box-sizing:border-box}</style></head>
+<body><p id="m">Fetching the newest Honey…</p>
+<script>
+// Clears the stored copy of the game (never the saved progress), then opens the newest one.
+(async () => {
+  const m = document.getElementById('m');
+  try {
+    const r = await fetch('./sw.js?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0;   // online?
+    if ('caches' in window) for (const k of await caches.keys()) { if (k.startsWith('honey-island-')) await caches.delete(k); else { const c = await caches.open(k); for (const q of await c.keys()) if (q.url.includes('/v2/')) await c.delete(q); } }
+    const list = JSON.parse((await r.text()).match(/FILES = (\[.*?\]);/)[1]);
+    await Promise.all(list.map((f) => fetch(f, { cache: 'reload' })));
+    if ('serviceWorker' in navigator) for (const g of await navigator.serviceWorker.getRegistrations()) if (g.scope.endsWith('/v2/')) await g.unregister();
+    location.replace('./');
+  } catch (e) { m.innerHTML = 'You need to be online to get the newest version.<br><a style="color:#d9ec50" href="./">Play the version on this device</a>'; }
+})();
+</script></body></html>
