@@ -1,0 +1,2 @@
+{ "id": "honeys-island-v2", "name": "Honey's Island", "short_name": "Honey's Island", "start_url": "./index.html", "scope": "./", "display": "fullscreen", "orientation": "any", "background_color": "#0f2c33", "theme_color": "#2f6f8f",
+  "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }] }
